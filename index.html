@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="ky">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Trendshop - Башкаруу Панели</title>
+    <link rel="stylesheet" href="../trendshop_client/style.css">
+</head>
+<body style="background: #05070f; color: white; font-family: sans-serif; padding: 20px;">
+
+    <div id="login-block" style="display: flex; align-items: center; justify-content: center; min-height: 80vh;">
+        <div style="background: #0d1423; padding: 40px; border-radius: 16px; border: 1px solid #1e293b; width: 100%; max-width: 360px; box-shadow: 0 10px 30px rgba(0, 242, 254, 0.1); text-align: center;">
+            <h2 style="color: #ffffff; margin-bottom: 5px;">TRENDSHOP<span style="color: #00f2fe;">.kg</span></h2>
+            <p style="color: #64748b; font-size: 14px; margin-top: 0; margin-bottom: 30px;">Башкаруу панелине кирүү</p>
+
+            <form id="login-form" style="display: flex; flex-direction: column; gap: 15px; text-align: left;">
+                <label style="color: #94a3b8; font-size: 14px;">Логин:
+                    <input type="text" id="admin-login" required style="width: 100%; padding: 12px; background: #080c14; border: 1px solid #334155; color: white; border-radius: 8px; margin-top: 5px; box-sizing: border-box; font-size: 16px;">
+                </label>
+
+                <label style="color: #94a3b8; font-size: 14px;">Пароль:
+                    <input type="password" id="admin-password" required style="width: 100%; padding: 12px; background: #080c14; border: 1px solid #334155; color: white; border-radius: 8px; margin-top: 5px; box-sizing: border-box; font-size: 16px;">
+                </label>
+
+                <button type="submit" style="background: #00f2fe; color: #05070f; border: none; padding: 14px; border-radius: 8px; font-weight: bold; cursor: pointer; font-size: 16px; margin-top: 15px; width: 100%;">КИРҮҮ 🔑</button>
+            </form>
+        </div>
+    </div>
+
+    <div id="admin-content" style="display: none;">
+        <header style="display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #1e293b; padding-bottom: 15px; margin-bottom: 30px; background: #0d1423; padding: 20px 5%; border-radius: 12px;">
+            <div style="font-size: 24px; font-weight: bold; color: #00f2fe;">TRENDSHOP<span>.kg</span> (Админ)</div>
+            <div style="display: flex; align-items: center; gap: 15px;">
+                <span style="background: #ef4444; padding: 5px 10px; border-radius: 6px; font-size: 12px; font-weight: bold;">ЖАШЫРУУН ПАНЕЛЬ</span>
+                <button onclick="location.reload();" style="background: #334155; color: white; border: none; padding: 6px 12px; border-radius: 6px; cursor: pointer; font-size: 12px; font-weight: bold;">Чыгуу 🚪</button>
+            </div>
+        </header>
+
+        <main style="max-width: 600px; margin: 0 auto 50px auto; background: #0d1423; padding: 30px; border-radius: 16px; border: 1px solid #1e293b;">
+            <h2 style="margin-top: 0; color: #00f2fe; margin-bottom: 20px;">➕ Жаңы товар кошуу</h2>
+            
+            <form id="add-product-form" style="display: flex; flex-direction: column; gap: 15px;">
+                <label>Товардын аты:
+                    <input type="text" id="new-prod-title" required style="width: 100%; padding: 10px; background: #080c14; border: 1px solid #334155; color: white; border-radius: 8px; margin-top: 5px; box-sizing: border-box;">
+                </label>
+                
+                <label>Баасы (сом менен):
+                    <input type="number" id="new-prod-price" required style="width: 100%; padding: 10px; background: #080c14; border: 1px solid #334155; color: white; border-radius: 8px; margin-top: 5px; box-sizing: border-box;">
+                </label>
+                
+                <label>Категориясы:
+                    <input type="text" id="new-prod-category" placeholder="Мисалы: Камера, Кулакчын" required style="width: 100%; padding: 10px; background: #080c14; border: 1px solid #334155; color: white; border-radius: 8px; margin-top: 5px; box-sizing: border-box;">
+                </label>
+                
+                <label>Сүрөтү (Файл тандаңыз):
+                    <input type="file" id="new-prod-image" accept="image/*" required style="width: 100%; padding: 10px; margin-top: 5px; color: #94a3b8; box-sizing: border-box;">
+                </label>
+                
+                <button type="submit" style="background: #00f2fe; color: #05070f; border: none; padding: 14px; border-radius: 8px; font-weight: bold; cursor: pointer; font-size: 16px; margin-top: 10px;">БАЗАГА КОШУУ 🚀</button>
+            </form>
+        </main>
+
+        <section style="max-width: 1200px; margin: 0 auto; padding: 0 20px;">
+            <div style="margin-bottom: 30px; border-bottom: 1px solid #1e293b; padding-bottom: 10px;">
+                <h2 style="color: #ffffff; margin: 0;">📦 Базадагы бардык товарлар</h2>
+                <p style="color: #64748b; margin: 5px 0 0 0; font-size: 14px;">Бул жерден керексиз товарларды өчүрө аласыз.</p>
+            </div>
+            
+            <div class="products-grid" id="admin-products-container"></div>
+        </section>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
